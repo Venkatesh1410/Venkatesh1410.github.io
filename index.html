@@ -3,285 +3,343 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Venkatesh Mishra · Healthcare AI</title>
-<meta name="description" content="Two healthcare AI projects by Venkatesh Mishra (IIT Patna): telling tuberculosis from NTM on chest CT without the scan-date shortcut, and gross breast-tissue classification from a standardised imaging chamber.">
+<title>Venkatesh Mishra · Healthcare AI · IIT Patna</title>
+<meta name="description" content="Venkatesh Mishra, B.Tech IIT Patna (2027). Medical-imaging machine learning: telling tuberculosis from NTM on chest CT with a test the scan date cannot fool, and breast-cancer specimen analysis with AIIMS Patna.">
 <meta property="og:title" content="Venkatesh Mishra · Healthcare AI">
-<meta property="og:description" content="Chest CT and gross breast tissue, read honestly.">
+<meta property="og:description" content="Two medical-imaging projects, explained in plain English, with the code and reports.">
 <meta property="og:image" content="https://venkatesh1410.github.io/assets/img/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#141a52">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b9b4ff'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-style='italic' font-size='36' text-anchor='middle' fill='%23141a52'%3Ev.%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e5e6f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23faf8f4'%3EVM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<div class="sky" aria-hidden="true">
-  <span class="stars"></span>
-  <span class="sun"></span>
-  <span class="ray r1"></span><span class="ray r2"></span><span class="ray r3"></span>
-  <span class="orb o1"></span><span class="orb o2"></span>
-  <span class="horizon"></span>
-</div>
-
-<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <filter id="liquid" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feTurbulence id="liquidNoise" type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="2" seed="11" result="noise"/>
-    <feGaussianBlur in="noise" stdDeviation="2.2" result="soft"/>
-    <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-
-<header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Back to top">v.</a>
-  <nav class="nav-links" id="navLinks">
-    <a href="#tb">TB vs NTM</a>
-    <a href="#tissue">Breast tissue</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <a class="pill pill-sm nav-gh" href="https://github.com/Venkatesh1410" target="_blank" rel="noopener">GitHub</a>
-  <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+<header class="top" id="top-bar">
+  <div class="wrap top-inner">
+    <a class="name-mark" href="#intro">Venkatesh Mishra</a>
+    <nav class="top-nav" id="nav">
+      <a href="#summary">Summary</a>
+      <a href="#tb">TB vs NTM</a>
+      <a href="#tissue">Breast tissue</a>
+      <a href="#background">Background</a>
+      <a class="nav-cta" href="assets/Venkatesh_Mishra_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
 </header>
 
 <main>
 
-<!-- HERO -->
-<section class="hero-wrap" id="top">
-  <div class="glass hero">
-    <h1 class="hero-title"><span>venkatesh</span></h1>
+<section class="intro wrap" id="intro">
+  <p class="kicker">Healthcare AI · IIT Patna · Graduating 2027</p>
+  <h1>I build machine-learning models for medical images, and test them so the results still hold on new patients.</h1>
+  <p class="intro-sub">B.Tech in Mechanical Engineering at IIT Patna. Two projects with clinicians and real hospital data: a chest-CT model for tuberculosis, and a camera-and-software system for breast-cancer specimens with AIIMS Patna. Looking for healthcare AI and machine-learning roles.</p>
+  <div class="actions">
+    <a class="btn primary" href="assets/Venkatesh_Mishra_Resume.pdf" target="_blank" rel="noopener">Download résumé (PDF)</a>
+    <a class="btn" href="mailto:venkateshmishra1410@gmail.com">Email me</a>
+    <a class="btn" href="https://github.com/Venkatesh1410" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/venkatesh-mishra-399317288" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
 
-    <div class="lens-stage" id="lensStage">
-      <div class="lens" id="lens">
-        <div class="half left"><img src="assets/img/ct_tb.jpg" alt="Chest CT slice of a tuberculosis patient"></div>
-        <div class="half right"><img src="assets/img/tissue_raw.jpg" alt="Gross breast-tissue specimen on a tray"></div>
-        <span class="seam"></span>
-        <span class="scan"></span>
-      </div>
-
-      <a href="#tb" class="callout c1"><span class="ct-label">Chest CT<b>1,078 scans · one scanner</b></span><i class="line"></i><i class="dot"></i></a>
-      <a href="#tb-result" class="callout c2"><span class="ct-label">Same-month AUC<b>0.766</b></span><i class="line"></i><i class="dot"></i></a>
-      <a href="#tissue" class="callout c3 rt"><i class="dot"></i><i class="line"></i><span class="ct-label">Gross tissue<b>77 patches a photo</b></span></a>
-      <a href="#tissue-result" class="callout c4 rt"><i class="dot"></i><i class="line"></i><span class="ct-label">Missed cancer patches<b>0</b></span></a>
-    </div>
-
-    <p class="hero-sub">Healthcare AI · IIT Patna<br><span>Two medical-imaging projects, scored so a shortcut cannot pass.</span></p>
-    <a class="pill pill-cta" href="#work">See the work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <div class="strip">
+    <figure class="zoom" data-caption="Chest CT of a tuberculosis patient, from the public hospital archive used in project 1.">
+      <img src="assets/img/ct_tb.jpg" alt="Chest CT slice of a tuberculosis patient">
+      <figcaption>Chest CT, project 1</figcaption>
+    </figure>
+    <figure class="zoom" data-caption="A breast-tissue specimen with a malignant tumour, photographed after surgery. Project 2.">
+      <img src="assets/img/tissue_raw.jpg" alt="Breast-tissue specimen after surgery">
+      <figcaption>Breast-tissue specimen, project 2</figcaption>
+    </figure>
+    <figure class="zoom" data-caption="The 35 cm imaging chamber built for project 2, with the camera mounted on top.">
+      <img src="assets/img/chamber_front.jpg" alt="Imaging chamber with a camera on top">
+      <figcaption>The imaging chamber I built</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- OVERVIEW -->
-<section class="section" id="work">
-  <div class="overview">
-    <a class="glass tile reveal" href="#tb">
-      <div class="tile-img"><img src="assets/img/ct_ntm.jpg" alt="Chest CT slice, NTM lung disease" loading="lazy"></div>
-      <div class="tile-body">
-        <span class="eyebrow">01 · Chest CT</span>
-        <h3>Tuberculosis or NTM?</h3>
-        <p>Two lung infections that look alike on CT. The first model read the calendar, not the lung.</p>
-        <span class="stat">0.766 <small>same-month AUC</small></span>
-      </div>
-    </a>
-    <a class="glass tile reveal" href="#tissue">
-      <div class="tile-img"><img src="assets/img/tissue_raw.jpg" alt="Gross breast-tissue specimen with a malignant tumour, on the tray" loading="lazy"></div>
-      <div class="tile-body">
-        <span class="eyebrow">02 · Gross pathology</span>
-        <h3>Breast tissue, read as numbers</h3>
-        <p>Fat and fibrous tissue look like tumour. Texture and colour, scored patch by patch.</p>
-        <span class="stat">0 <small>missed cancer patches</small></span>
-      </div>
-    </a>
+<section class="summary" id="summary">
+  <div class="wrap">
+    <h2 class="section-title">In 30 seconds</h2>
+    <ol class="points">
+      <li>
+        <span class="pt-num">01</span>
+        <h3>Found a hidden flaw in a medical AI result</h3>
+        <p>An early tuberculosis model looked strong. We showed the score came from <em>when</em> each scan was taken, not from the lungs, and rebuilt the test so that shortcut could not work.</p>
+      </li>
+      <li>
+        <span class="pt-num">02</span>
+        <h3>Got a result that holds up on new patients</h3>
+        <p>On 371 patients the model had never seen, it tells tuberculosis from a look-alike infection correctly in about <strong>77 of every 100</strong> like-for-like comparisons. Tested once, with no retuning.</p>
+      </li>
+      <li>
+        <span class="pt-num">03</span>
+        <h3>Built hardware and software with a hospital</h3>
+        <p>With AIIMS Patna, I built a camera chamber for surgical specimens and a classifier that flagged <strong>all 46</strong> cancer regions in the pilot. Patent in preparation.</p>
+      </li>
+    </ol>
+    <p class="tools"><span>Works with</span> Python · PyTorch · scikit-learn · OpenCV · CT and DICOM data · model evaluation · hardware prototyping</p>
   </div>
 </section>
 
 <!-- PROJECT 1 -->
-<section class="section" id="tb">
-  <div class="glass panel">
-    <div class="head reveal">
-      <span class="eyebrow">01 · Chest CT · B.Tech project</span>
-      <h2>Tuberculosis <em>or</em> NTM?</h2>
-      <p class="lead">Both infections leave cavities and nodules in the lung, and the treatments differ. We trained on 1,301 chest CTs from one hospital and found the first good score came from the scan date.</p>
-      <p class="meta">With Divyansh Gupta · Supervisor: Dr. Abhishek Raj, IIT Patna · Data: Tianjin Haihe, <i>Scientific Data</i> 2025</p>
-      <div class="links">
-        <a class="pill" href="https://github.com/Venkatesh1410/TB-vs-NTM-CT-fair-evaluation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Repository</a>
-        <a class="pill ghost" href="https://github.com/Venkatesh1410/TB-vs-NTM-CT-fair-evaluation/blob/main/report/BTP_Project_Report_endsems.pdf" target="_blank" rel="noopener">Full report (PDF)</a>
-        <a class="pill ghost" href="https://github.com/Venkatesh1410/TB-vs-NTM-CT-fair-evaluation/blob/main/docs/PROJECT_GUIDE.md" target="_blank" rel="noopener">Project guide</a>
-      </div>
-    </div>
+<article class="project" id="tb">
+  <div class="wrap">
+    <p class="kicker">Project 1 · B.Tech thesis · 2026</p>
+    <h2>Telling tuberculosis from a look-alike lung infection on a CT scan</h2>
+    <p class="standfirst">Tuberculosis (TB) and NTM lung disease look almost the same on a chest scan, but they need different drugs. The lab test that tells them apart takes 2 to 6 weeks. We built a model that reads the CT on day one, and a test that checks it isn’t cheating.</p>
 
-    <div class="pair reveal">
-      <figure class="frame zoom" data-caption="Tuberculosis. One axial slice from the chest CT dataset.">
+    <dl class="facts">
+      <div><dt>Team</dt><dd>Venkatesh Mishra, Divyansh Gupta</dd></div>
+      <div><dt>Supervisor</dt><dd>Dr. Abhishek Raj, IIT Patna</dd></div>
+      <div><dt>Data</dt><dd>1,301 chest CTs from a public hospital archive (Tianjin, <i>Scientific Data</i> 2025)</dd></div>
+      <div><dt>Tools</dt><dd>Python, PyTorch, ResNet-18, TotalSegmentator, scikit-learn</dd></div>
+    </dl>
+
+    <div class="pair">
+      <figure class="zoom" data-caption="Tuberculosis. One slice of a chest CT from the archive.">
         <img src="assets/img/ct_tb.jpg" alt="CT slice, tuberculosis" loading="lazy">
-        <figcaption><span class="tag tb">Tuberculosis</span></figcaption>
+        <figcaption><span class="dot tb"></span>Tuberculosis</figcaption>
       </figure>
-      <figure class="frame zoom" data-caption="NTM lung disease. One axial slice from the same dataset.">
+      <figure class="zoom" data-caption="NTM lung disease. One slice of a chest CT from the same archive.">
         <img src="assets/img/ct_ntm.jpg" alt="CT slice, NTM lung disease" loading="lazy">
-        <figcaption><span class="tag ntm">NTM</span></figcaption>
-      </figure>
-      <p class="side-note">Similar marks on the same kind of scan. The diagnosis usually waits on a sputum culture.</p>
-    </div>
-
-    <div class="story">
-      <div class="beat reveal">
-        <span class="num">The trap</span>
-        <h3>The model learned the calendar</h3>
-        <p>97% of the tuberculosis scans on the GE scanner fell inside 14 months. A score from the date alone reached <b>AUC 0.80</b>, with no image at all.</p>
-      </div>
-      <figure class="frame wide zoom reveal" data-caption="Scans per month on the GE scanner. NTM above the line, tuberculosis below. Inside the yellow window, 89% are tuberculosis; outside it, 86% are NTM.">
-        <img src="assets/img/tb_calendar.jpg" alt="Scans per month, NTM above and tuberculosis below, clustered in 2017–2018" loading="lazy">
-      </figure>
-
-      <div class="beat reveal">
-        <span class="num">The fix</span>
-        <h3>Compare patients from the same month</h3>
-        <p>One scanner only. Each NTM patient is compared only with tuberculosis patients scanned in the same month, so a date-only score falls to 0.50, a coin flip. Every model was rescored this way.</p>
-      </div>
-      <figure class="frame wide zoom reveal" data-caption="Grey: scores when the date is allowed to help. Teal: the same models on same-month patients only. The date-only score falls from 0.79 to 0.55.">
-        <img src="assets/img/tb_fair.jpg" alt="Scores before and after removing the date shortcut" loading="lazy">
+        <figcaption><span class="dot ntm"></span>NTM lung disease</figcaption>
       </figure>
     </div>
+    <p class="note">Two different infections, similar marks on the scan.</p>
 
-    <div class="pipeline reveal">
-      <h3 class="pipe-title">From scan to score</h3>
-      <ol class="steps">
-        <li><figure class="frame zoom" data-caption="Lungs found automatically with TotalSegmentator. Nothing drawn by hand."><img src="assets/img/ct_mask.jpg" alt="Lung outline" loading="lazy"></figure><b>Find the lungs</b><span>TotalSegmentator, no hand drawing</span></li>
-        <li><figure class="frame zoom" data-caption="The lung area is cut into a grid of 64 × 64 tiles."><img src="assets/img/ct_grid.jpg" alt="Grid over lung" loading="lazy"></figure><b>Cut into tiles</b><span>64 × 64 pixels each</span></li>
-        <li><figure class="frame zoom" data-caption="Each tile is scored by a ResNet-18."><img src="assets/img/ct_tiles.jpg" alt="Lung tiles" loading="lazy"></figure><b>Score each tile</b><span>ResNet-18, two seeds</span></li>
-        <li><figure class="frame zoom" data-caption="Patient score is the mean tile probability. Each dot is a patient; red is a wrong call."><img src="assets/img/ct_scores.jpg" alt="Patient scores" loading="lazy"></figure><b>Average per patient</b><span>then add age, sex, 12 symptoms</span></li>
+    <section class="step">
+      <h3><span class="step-n">1</span>The problem we found</h3>
+      <div class="step-body">
+        <p>The hospital scanned almost all of its TB patients inside one 14-month window, in 2017 and 2018. NTM patients were spread across six years. So a model could get a good score (AUC 0.80, where 0.5 is guessing and 1.0 is perfect) just from the scan date, without looking at the lungs at all.</p>
+        <p>Three of our early results turned out to be too optimistic for reasons like this. We stopped trusting the ordinary score.</p>
+      </div>
+      <figure class="wide zoom" data-caption="Scans per month on the main scanner. NTM above the line, TB below. Inside the yellow window 89% of scans are TB; outside it, 86% are NTM.">
+        <img src="assets/img/tb_calendar.jpg" alt="Scans per month: TB scans cluster in 2017 and 2018" loading="lazy">
+        <figcaption>Fig. 1 · Scans per month. TB patients (below the line) were almost all scanned in one window.</figcaption>
+      </figure>
+    </section>
+
+    <section class="step">
+      <h3><span class="step-n">2</span>How we made the test fair: the “same-month” comparison</h3>
+      <div class="step-body">
+        <p>We only let the model be judged on patients scanned in the <strong>same month</strong>. Every NTM patient is compared only with TB patients from that month. Now the date gives nothing away, and the only way to score well is to read the lungs.</p>
+      </div>
+      <div class="compare">
+        <div class="cmp bad">
+          <p class="cmp-label">Ordinary test</p>
+          <p class="cmp-text">Any TB patient against any NTM patient. TB scans bunch up in 2017–18, so the date hints at the answer.</p>
+          <p class="cmp-score"><b>0.80</b> score from the scan date alone</p>
+        </div>
+        <div class="cmp good">
+          <p class="cmp-label">Same-month test (ours)</p>
+          <p class="cmp-text">Each NTM patient against TB patients scanned in the same month. The date carries no information.</p>
+          <p class="cmp-score"><b>0.50</b> score from the scan date alone: a coin toss</p>
+        </div>
+      </div>
+      <figure class="wide zoom" data-caption="Grey: ordinary score, where the date can help. Teal: the same models under the same-month test. A model that sees only the date and scan settings drops from 0.79 to 0.55.">
+        <img src="assets/img/tb_fair.jpg" alt="Scores before and after the same-month test" loading="lazy">
+        <figcaption>Fig. 2 · Every model rescored with the same-month test (teal). The date-only model collapses; the models that read the lungs keep most of their score.</figcaption>
+      </figure>
+    </section>
+
+    <section class="step">
+      <h3><span class="step-n">3</span>How the model reads a scan</h3>
+      <ol class="flow">
+        <li><figure class="zoom" data-caption="The lungs are found automatically with TotalSegmentator. Nothing is drawn by hand."><img src="assets/img/ct_mask.jpg" alt="Lungs outlined" loading="lazy"></figure><b>Find the lungs</b><span>Automatically, no hand drawing</span></li>
+        <li><figure class="zoom" data-caption="The lung area is cut into small 64 × 64-pixel tiles."><img src="assets/img/ct_grid.jpg" alt="Grid over the lungs" loading="lazy"></figure><b>Cut into small tiles</b><span>64 × 64 pixels each</span></li>
+        <li><figure class="zoom" data-caption="A ResNet-18 neural network scores each tile."><img src="assets/img/ct_tiles.jpg" alt="Lung tiles" loading="lazy"></figure><b>Score every tile</b><span>ResNet-18 neural network</span></li>
+        <li><figure class="zoom" data-caption="Tile scores are averaged per patient, then combined with age, sex and 12 symptoms. Each dot is one patient; red is a wrong call."><img src="assets/img/ct_scores.jpg" alt="One score per patient" loading="lazy"></figure><b>One score per patient</b><span>Combined with age, sex, 12 symptoms</span></li>
       </ol>
-    </div>
+    </section>
 
-    <div class="result reveal" id="tb-result">
-      <div class="big">
-        <span class="kicker">On 371 later patients, test opened once</span>
-        <span class="figure-num" data-count="0.766" data-dec="3">0.766</span>
-        <span class="unit">same-month AUC <small>(95% CI 0.659–0.863)</small></span>
-        <ul class="chips">
-          <li>CT added <b>+0.055</b> over clinical data</li>
-          <li>Image + clinical: plain sum of two standardised scores</li>
-          <li>Fitted ensembles did not beat it</li>
-        </ul>
+    <section class="step result" id="tb-result">
+      <h3><span class="step-n">4</span>Result</h3>
+      <div class="result-grid">
+        <div>
+          <p class="big">77 <small>in 100</small></p>
+          <p class="big-line">Shown one TB patient and one NTM patient scanned in the same month, the model ranks them correctly about 77 times in 100.</p>
+          <ul class="ticks">
+            <li>Tested <strong>once</strong> on 371 later patients it never saw while training, with no retuning afterwards.</li>
+            <li>Adding the CT scan improves on age, sex and symptoms alone by about 5.5 points.</li>
+            <li>A simple average of two models beat the 16 more complex combinations we tried.</li>
+            <li><strong>Limit:</strong> good enough as a second opinion, not to choose treatment. The next step needs patients from a second hospital.</li>
+          </ul>
+          <p class="tech">Technical: same-month AUC 0.766 (95% CI 0.659–0.863); CT gain +0.055 (+0.006 to +0.109).</p>
+        </div>
+        <figure class="zoom" data-caption="Same-month score on the first test (127 patients) and the final test (371 patients), for clinical data only, the CT image only, and both together.">
+          <img src="assets/img/tb_results.jpg" alt="Results by model on the two locked tests" loading="lazy">
+          <figcaption>Fig. 3 · Same-month score on the two locked tests.</figcaption>
+        </figure>
       </div>
-      <figure class="frame zoom" data-caption="Same-month AUC on the first test (127 patients) and the final test (371 patients). Clinical data, CT image, and both together.">
-        <img src="assets/img/tb_results.jpg" alt="Same-month AUC by model, first and final test" loading="lazy">
-      </figure>
-    </div>
+    </section>
+
+    <p class="links">
+      <a href="https://github.com/Venkatesh1410/TB-vs-NTM-CT-fair-evaluation" target="_blank" rel="noopener">Code and results on GitHub →</a>
+      <a href="https://github.com/Venkatesh1410/TB-vs-NTM-CT-fair-evaluation/blob/main/report/BTP_Project_Report_endsems.pdf" target="_blank" rel="noopener">Full thesis report (PDF) →</a>
+      <a href="https://github.com/Venkatesh1410/TB-vs-NTM-CT-fair-evaluation/blob/main/docs/PROJECT_GUIDE.md" target="_blank" rel="noopener">Project guide →</a>
+    </p>
   </div>
-</section>
+</article>
 
 <!-- PROJECT 2 -->
-<section class="section" id="tissue">
-  <div class="glass panel">
-    <div class="head reveal">
-      <span class="eyebrow">02 · Gross pathology · Patent in preparation</span>
-      <h2>Breast tissue, <em>read as numbers</em></h2>
-      <p class="lead">Fat and fibrous tissue look like tumour to the eye. This project measures the specimen instead: texture and colour, scored patch by patch, from photographs taken the same way every time.</p>
-      <p class="meta">Supervisors: Dr. Abhishek Raj (IIT Patna) · Dr. Shreekanth Bharti (AIIMS Patna)</p>
-      <div class="links">
-        <a class="pill" href="https://github.com/Venkatesh1410/AI-Tissue-Image-Analysis" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Repository</a>
-        <a class="pill ghost" href="https://github.com/Venkatesh1410/AI-Tissue-Image-Analysis/blob/main/docs/imaging_chamber.md" target="_blank" rel="noopener">Imaging chamber</a>
-        <a class="pill ghost" href="https://github.com/Venkatesh1410/AI-Tissue-Image-Analysis/blob/main/docs/results.md" target="_blank" rel="noopener">Results</a>
-        <a class="pill ghost" href="https://github.com/Venkatesh1410/AI-Tissue-Image-Analysis/blob/main/docs/overviews/Breast_Tissue_AI_Presentation.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
-      </div>
-    </div>
+<article class="project alt" id="tissue">
+  <div class="wrap">
+    <p class="kicker">Project 2 · With AIIMS Patna · 2026–present</p>
+    <h2>Reading breast-cancer specimens from a photograph</h2>
+    <p class="standfirst">After surgery, the removed breast tissue is first examined by eye. Pale tumour, fat and scar tissue can look alike. We are building a system that measures the specimen from a standardised photograph and points to the regions that look cancerous.</p>
 
-    <div class="specimens reveal">
-      <figure class="frame zoom spec-card" data-caption="Non-cancerous specimen, background removed."><img src="assets/img/spec_benign.jpg" alt="Non-cancerous breast-tissue specimen" loading="lazy"><figcaption><span class="tag ok">Non-cancerous</span></figcaption></figure>
-      <figure class="frame zoom spec-card" data-caption="Phyllodes tumour, background removed."><img src="assets/img/spec_phyllodes.jpg" alt="Phyllodes tumour specimen" loading="lazy"><figcaption><span class="tag ph">Phyllodes</span></figcaption></figure>
-      <figure class="frame zoom spec-card" data-caption="Malignant specimen 1, background removed."><img src="assets/img/spec_malig1.jpg" alt="Malignant specimen 1" loading="lazy"><figcaption><span class="tag mal">Malignant</span></figcaption></figure>
-      <figure class="frame zoom spec-card" data-caption="Malignant specimen 2, background removed."><img src="assets/img/spec_malig2.jpg" alt="Malignant specimen 2" loading="lazy"><figcaption><span class="tag mal">Malignant</span></figcaption></figure>
-      <figure class="frame zoom spec-card" data-caption="Malignant specimen 3, background removed."><img src="assets/img/spec_malig3.jpg" alt="Malignant specimen 3" loading="lazy"><figcaption><span class="tag mal">Malignant</span></figcaption></figure>
-    </div>
-    <p class="spec-note reveal">The pilot: five specimen photographs, background removed.</p>
+    <dl class="facts">
+      <div><dt>Team</dt><dd>Venkatesh Mishra</dd></div>
+      <div><dt>Supervisors</dt><dd>Dr. Abhishek Raj (IIT Patna), Dr. Shreekanth Bharti (AIIMS Patna)</dd></div>
+      <div><dt>Status</dt><dd>Pilot complete, patent in preparation</dd></div>
+      <div><dt>Tools</dt><dd>Python, OpenCV, scikit-image, scikit-learn</dd></div>
+    </dl>
 
-    <div class="chamber reveal">
-      <div class="chamber-copy">
-        <span class="num">The chamber</span>
-        <h3>Same light, every specimen</h3>
-        <p>The same tissue under another lamp moved the measured features by <b>8–15%</b>. A model trained on that learns the room. So the camera and the light were fixed first, before any feature.</p>
-        <ul class="spec">
-          <li><b>35 cm</b><span>cube</span></li>
-          <li><b>16</b><span>LEDs, fixed</span></li>
-          <li><b>32 cm</b><span>camera to tissue</span></li>
-          <li><b>1024²</b><span>pixels</span></li>
-        </ul>
-        <p class="small">Camera locked after calibration. Green cloth spread flat on the tray. Tray cleaned between specimens.</p>
-      </div>
-      <div class="bento">
-        <figure class="frame zoom b1" data-caption="The imaging chamber. Camera mounted on top, looking down through the lid."><img src="assets/img/chamber_front.jpg" alt="Imaging chamber, front" loading="lazy"></figure>
-        <figure class="frame zoom b2" data-caption="Side view. The specimen drawer slides out below the light box."><img src="assets/img/chamber_side.jpg" alt="Imaging chamber, side with drawer" loading="lazy"></figure>
-        <figure class="frame zoom b3" data-caption="The tray inside the drawer, with holders that keep the specimen in place."><img src="assets/img/chamber_tray.jpg" alt="Specimen tray inside the chamber" loading="lazy"></figure>
-      </div>
+    <div class="specimens">
+      <figure class="zoom" data-caption="Non-cancerous specimen, background removed."><img src="assets/img/spec_benign.jpg" alt="Non-cancerous specimen" loading="lazy"><figcaption>Non-cancerous</figcaption></figure>
+      <figure class="zoom" data-caption="Phyllodes tumour, background removed."><img src="assets/img/spec_phyllodes.jpg" alt="Phyllodes tumour" loading="lazy"><figcaption>Phyllodes</figcaption></figure>
+      <figure class="zoom" data-caption="Malignant specimen, background removed."><img src="assets/img/spec_malig1.jpg" alt="Malignant specimen" loading="lazy"><figcaption>Malignant</figcaption></figure>
+      <figure class="zoom" data-caption="Malignant specimen, background removed."><img src="assets/img/spec_malig2.jpg" alt="Malignant specimen" loading="lazy"><figcaption>Malignant</figcaption></figure>
+      <figure class="zoom" data-caption="Malignant specimen, background removed."><img src="assets/img/spec_malig3.jpg" alt="Malignant specimen" loading="lazy"><figcaption>Malignant</figcaption></figure>
     </div>
+    <p class="note">The five pilot specimens.</p>
 
-    <div class="story">
-      <div class="beat reveal">
-        <span class="num">What failed</span>
-        <h3>Drawing the tumour outline</h3>
-        <p>Colour thresholds in LAB and HSV kept marking fat and fibrous tissue as tumour. Pale tumour and yellow fat share the same brightness. The outline was dropped.</p>
+    <section class="step">
+      <h3><span class="step-n">1</span>Photographs taken the same way, every time</h3>
+      <div class="chamber">
+        <div class="step-body">
+          <p>The same specimen under a different lamp changed the measurements by 8–15%. A model trained on photos like that learns the lighting, not the tissue.</p>
+          <p>So I built a closed chamber where the light, the camera and the distance never change.</p>
+          <ul class="spec">
+            <li><b>35 cm</b> cube</li>
+            <li><b>16</b> fixed LEDs</li>
+            <li><b>32 cm</b> camera height, locked</li>
+            <li><b>1024 × 1024</b> images</li>
+          </ul>
+        </div>
+        <div class="chamber-photos">
+          <figure class="zoom c-main" data-caption="The imaging chamber. The camera is mounted on top and looks down through the lid."><img src="assets/img/chamber_front.jpg" alt="Imaging chamber, front" loading="lazy"></figure>
+          <figure class="zoom" data-caption="Side view. The specimen drawer slides out below the light box."><img src="assets/img/chamber_side.jpg" alt="Imaging chamber, side" loading="lazy"></figure>
+          <figure class="zoom" data-caption="The tray inside the drawer, with holders that keep the specimen in place."><img src="assets/img/chamber_tray.jpg" alt="Specimen tray" loading="lazy"></figure>
+        </div>
       </div>
-      <figure class="frame wide zoom reveal" data-caption="The first method: GrabCut, then LAB and HSV thresholds to find the tumour. Fat and fibrous regions were repeatedly marked as tumour.">
-        <img src="assets/img/tissue_failed.jpg" alt="Slide showing why direct tumour segmentation failed" loading="lazy">
+    </section>
+
+    <section class="step">
+      <h3><span class="step-n">2</span>First attempt, and why it failed</h3>
+      <div class="step-body">
+        <p>We first tried to outline the tumour by its colour. Fat and scar tissue kept being marked as cancer, because pale tumour and yellow fat look the same to a colour filter. We dropped the outline.</p>
+      </div>
+      <figure class="wide zoom" data-caption="The first method: remove the background, then find the tumour by colour. Fat and fibrous tissue were repeatedly marked as tumour.">
+        <img src="assets/img/tissue_failed.jpg" alt="Why outlining the tumour by colour failed" loading="lazy">
+        <figcaption>Fig. 4 · The colour-outline method, and where it went wrong.</figcaption>
       </figure>
-    </div>
+    </section>
 
-    <div class="pipeline reveal">
-      <h3 class="pipe-title">What replaced it</h3>
-      <ol class="steps three">
-        <li><figure class="frame zoom" data-caption="GrabCut lifts the specimen off the tray and the cloth."><img src="assets/img/tissue_bg.jpg" alt="Background removal" loading="lazy"></figure><b>Lift the specimen</b><span>GrabCut, central 80–90% kept</span></li>
-        <li><figure class="frame zoom" data-caption="About 77 overlapping patches per photograph, 50% overlap, so detail on an edge is not cut in half."><img src="assets/img/tissue_patches.jpg" alt="Overlapping patches" loading="lazy"></figure><b>Cut into patches</b><span>~77 per photo, 50% overlap</span></li>
-        <li><figure class="frame zoom" data-caption="Feature importance in the random forest. A local-binary-pattern texture came first, then the spread of HSV saturation."><img src="assets/img/tissue_features.jpg" alt="Top features" loading="lazy"></figure><b>Describe each patch</b><span>GLCM, LBP, entropy, HSV, LAB</span></li>
+    <section class="step">
+      <h3><span class="step-n">3</span>What works better: small patches</h3>
+      <div class="step-body">
+        <p>Instead of drawing one outline, we cut each photo into about 77 overlapping squares and describe the texture and colour of each square. A random-forest classifier labels every square as cancer or not.</p>
+      </div>
+      <ol class="flow three">
+        <li><figure class="zoom" data-caption="The specimen is lifted off the tray and cloth with GrabCut."><img src="assets/img/tissue_bg.jpg" alt="Background removed" loading="lazy"></figure><b>Remove the background</b><span>GrabCut</span></li>
+        <li><figure class="zoom" data-caption="About 77 overlapping patches per photograph, so a detail on an edge is not cut in half."><img src="assets/img/tissue_patches.jpg" alt="Overlapping patches" loading="lazy"></figure><b>Cut into ~77 squares</b><span>Overlapping by half</span></li>
+        <li><figure class="zoom" data-caption="Which measurements mattered most. A texture measure came first, then how much the colour varies."><img src="assets/img/tissue_features.jpg" alt="Most useful features" loading="lazy"></figure><b>Measure each square</b><span>Texture and colour</span></li>
       </ol>
-    </div>
+    </section>
 
-    <div class="result reveal" id="tissue-result">
-      <div class="big">
-        <span class="kicker">Random forest on 77 pilot patches</span>
-        <span class="figure-num" data-count="0" data-dec="0">0</span>
-        <span class="unit">missed cancer patches</span>
-        <ul class="chips">
-          <li><b>46</b> cancer patches found</li>
-          <li><b>25</b> correctly cleared</li>
-          <li><b>6</b> false alarms</li>
-          <li><b>92%</b> patch accuracy</li>
-        </ul>
-        <p class="small honest">Five photographs from one setting. A second look for the record, not a diagnosis. Code and weights stay private while the patent is prepared.</p>
+    <section class="step result" id="tissue-result">
+      <h3><span class="step-n">4</span>Pilot result</h3>
+      <div class="result-grid">
+        <div>
+          <p class="big">46 <small>of 46</small></p>
+          <p class="big-line">cancer patches flagged. None missed.</p>
+          <ul class="ticks">
+            <li>6 false alarms among 31 non-cancer patches.</li>
+            <li>92% of all 77 patches labelled correctly.</li>
+            <li>Missing a cancer is the costly mistake here, so the model is tuned to avoid it.</li>
+            <li><strong>Limit:</strong> five photographs is a pilot, not a clinical trial. More specimens are going through the chamber next. Code stays private while the patent is prepared.</li>
+          </ul>
+        </div>
+        <figure class="zoom" data-caption="Confusion matrix on 77 patches. Rows are the true label, columns the prediction; 1 means cancer.">
+          <img src="assets/img/tissue_confusion.jpg" alt="Confusion matrix: 25 correct non-cancer, 6 false alarms, 0 missed, 46 cancer found" loading="lazy">
+          <figcaption>Fig. 5 · Every patch, true label against prediction.</figcaption>
+        </figure>
       </div>
-      <figure class="frame zoom" data-caption="Confusion matrix on 77 patches. Rows: actual label. Columns: predicted. 1 = cancer.">
-        <img src="assets/img/tissue_confusion.jpg" alt="Confusion matrix: 25, 6, 0, 46" loading="lazy">
-      </figure>
+    </section>
+
+    <p class="links">
+      <a href="https://github.com/Venkatesh1410/AI-Tissue-Image-Analysis" target="_blank" rel="noopener">Project on GitHub →</a>
+      <a href="https://github.com/Venkatesh1410/AI-Tissue-Image-Analysis/blob/main/docs/imaging_chamber.md" target="_blank" rel="noopener">How the chamber works →</a>
+      <a href="https://github.com/Venkatesh1410/AI-Tissue-Image-Analysis/blob/main/docs/overviews/Breast_Tissue_AI_Presentation.pdf" target="_blank" rel="noopener">Slides (PDF) →</a>
+    </p>
+  </div>
+</article>
+
+<section class="background" id="background">
+  <div class="wrap bg-grid">
+    <div>
+      <h2 class="section-title">Experience</h2>
+      <div class="entry">
+        <p class="entry-head"><b>AI Sales Engineer Intern</b>, Aeonix Research &amp; Innovations LLP <span>Kolkata · May–Jul 2026</span></p>
+        <p>Built an offline wake-word detector on an NVIDIA Jetson, so voice commands work on the device with no internet. Wrote the speech pipeline from microphone to phrase matching.</p>
+      </div>
+      <div class="entry">
+        <p class="entry-head"><b>NeuroRoute</b>, side project <span>2026</span></p>
+        <p>A system that sends each question to the cheapest AI pipeline likely to answer it well. On held-out questions it matched a fixed heavy pipeline at about a quarter of the cost. <a href="https://github.com/Venkatesh1410/Neuroroute" target="_blank" rel="noopener">GitHub →</a></p>
+      </div>
+    </div>
+    <div>
+      <h2 class="section-title">Education</h2>
+      <div class="entry">
+        <p class="entry-head"><b>B.Tech, Mechanical Engineering</b> <span>2023–2027</span></p>
+        <p>Indian Institute of Technology Patna</p>
+      </div>
+      <h2 class="section-title">Skills</h2>
+      <ul class="skills">
+        <li><b>Medical imaging</b> Chest CT, DICOM, lung segmentation, specimen photography</li>
+        <li><b>Machine learning</b> PyTorch, ResNet, scikit-learn, random forest, SVM, OpenCV</li>
+        <li><b>Evaluation</b> Locked test sets, baselines, confidence intervals, shortcut checks</li>
+        <li><b>Engineering</b> Python, Git, FastAPI, NVIDIA Jetson, hardware prototyping</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="section" id="contact">
-  <div class="glass contact reveal">
-    <h2>Let’s <em>talk</em></h2>
-    <p>Venkatesh Mishra · B.Tech, Mechanical Engineering, IIT Patna (2023–2027)</p>
-    <div class="links center">
-      <a class="pill" href="mailto:venkateshmishra1410@gmail.com">venkateshmishra1410@gmail.com</a>
-      <a class="pill ghost" href="https://github.com/Venkatesh1410" target="_blank" rel="noopener">GitHub</a>
-      <a class="pill ghost" href="https://www.linkedin.com/in/venkatesh-mishra-399317288" target="_blank" rel="noopener">LinkedIn</a>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Hiring for healthcare AI or machine learning?</h2>
+    <p>I’d be glad to walk you through either project.</p>
+    <p class="contact-mail"><a href="mailto:venkateshmishra1410@gmail.com">venkateshmishra1410@gmail.com</a></p>
+    <div class="actions">
+      <a class="btn primary" href="assets/Venkatesh_Mishra_Resume.pdf" target="_blank" rel="noopener">Download résumé (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/venkatesh-mishra-399317288" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Venkatesh1410" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-  <p class="foot">© 2026 Venkatesh Mishra</p>
 </section>
 
 </main>
 
+<footer class="foot wrap">
+  <p>Venkatesh Mishra · IIT Patna</p>
+  <a href="#intro">Back to top ↑</a>
+</footer>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure" hidden>
-  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
-  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous figure">‹</button>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">Close ×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous figure">←</button>
   <figure class="lb-fig">
     <img id="lbImg" alt="">
     <figcaption id="lbCap"></figcaption>
   </figure>
-  <button class="lb-btn lb-next" id="lbNext" aria-label="Next figure">›</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next figure">→</button>
 </div>
 
-<script src="assets/glide.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>

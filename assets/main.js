@@ -1,85 +1,49 @@
 (() => {
+  document.documentElement.classList.add('js');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.55);
+  const bar = document.getElementById('top-bar');
+  const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  const menuBtn = document.getElementById('menuBtn');
-  const navLinks = document.getElementById('navLinks');
-  const closeMenu = () => { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
-  menuBtn.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', String(open));
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('navToggle');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
   });
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = 'Menu';
+  }));
 
-  const sections = ['tb', 'tissue', 'contact'].map(id => document.getElementById(id));
-  const linkFor = id => navLinks.querySelector(`a[href="#${id}"]`);
   const spy = new IntersectionObserver(entries => {
     entries.forEach(e => {
-      if (e.isIntersecting) {
-        navLinks.querySelectorAll('a').forEach(a => a.classList.remove('active'));
-        linkFor(e.target.id)?.classList.add('active');
-      }
+      if (!e.isIntersecting) return;
+      nav.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach(s => s && spy.observe(s));
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  ['summary', 'tb', 'tissue', 'background'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
 
-  const counted = new WeakSet();
-  const countUp = el => {
-    if (counted.has(el)) return;
-    counted.add(el);
-    const target = parseFloat(el.dataset.count);
-    const dec = parseInt(el.dataset.dec || '0', 10);
-    if (reduce || target === 0) { el.textContent = target.toFixed(dec); return; }
-    const t0 = performance.now(), dur = 1400;
-    const tick = now => {
-      const p = Math.min(1, (now - t0) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * eased).toFixed(dec);
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-
-  const reveals = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    reveals.forEach(el => el.classList.add('in'));
-    document.querySelectorAll('[data-count]').forEach(countUp);
-  } else {
+  const fades = document.querySelectorAll('.step, .points li, .compare, .result, .entry');
+  if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (!e.isIntersecting) return;
         e.target.classList.add('in');
-        e.target.querySelectorAll('[data-count]').forEach(countUp);
         io.unobserve(e.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach((el, i) => {
-      el.style.transitionDelay = `${(i % 3) * 70}ms`;
-      io.observe(el);
-    });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    fades.forEach(el => { el.classList.add('fade'); io.observe(el); });
   }
 
-  const stage = document.getElementById('lensStage');
-  const lens = document.getElementById('lens');
-  if (stage && lens && !reduce && window.matchMedia('(hover: hover)').matches) {
-    stage.addEventListener('mousemove', e => {
-      const r = stage.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      lens.style.setProperty('--ry', `${x * 14}deg`);
-      lens.style.setProperty('--rx', `${-y * 14}deg`);
-    });
-    stage.addEventListener('mouseleave', () => {
-      lens.style.setProperty('--ry', '0deg');
-      lens.style.setProperty('--rx', '0deg');
-    });
-  }
-
-  const figures = [...document.querySelectorAll('.zoom')];
+  const figures = [...document.querySelectorAll('figure.zoom')];
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
@@ -97,14 +61,12 @@
     lastFocus = document.activeElement;
     show(i);
     lb.hidden = false;
-    requestAnimationFrame(() => lb.classList.add('open'));
     document.body.style.overflow = 'hidden';
     document.getElementById('lbClose').focus();
   };
   const close = () => {
-    lb.classList.remove('open');
+    lb.hidden = true;
     document.body.style.overflow = '';
-    setTimeout(() => { lb.hidden = true; }, reduce ? 0 : 380);
     lastFocus?.focus();
   };
 
