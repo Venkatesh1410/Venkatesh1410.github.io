@@ -105,7 +105,58 @@
   const panes = [...document.querySelectorAll('.glass')];
   const drifting = [...document.querySelectorAll('.tile-img img, .bento .frame img, .spec-card img, .pair .frame img')];
 
-  if (reduce) return;
+  // Sunset: the sky runs from evening blue, through golden hour and sunset, into night.
+  const sky = document.querySelector('.sky');
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const STOPS = [
+    { at: 0.00, top: '#3946b8', mid: '#1a2272', low: '#0f1446', sun: '#ffe2b0', glow: '#ff9f6e', ray: '#bec8ff', orb1: '#7a5cff', orb2: '#2bb5c8', sunY: 14, sunO: 0.30, hz: 0.10, star: 0.00 },
+    { at: 0.28, top: '#4f63cf', mid: '#a77fc4', low: '#f2b48a', sun: '#ffe7a8', glow: '#ffb070', ray: '#ffe0c0', orb1: '#ff8fb1', orb2: '#ffc27a', sunY: 34, sunO: 0.75, hz: 0.45, star: 0.00 },
+    { at: 0.52, top: '#3a3b92', mid: '#d86f86', low: '#ffad66', sun: '#ffd27a', glow: '#ff7a4a', ray: '#ffc7a0', orb1: '#ff6f91', orb2: '#ffa24f', sunY: 56, sunO: 0.95, hz: 0.80, star: 0.05 },
+    { at: 0.76, top: '#241a5c', mid: '#7d3a7c', low: '#e2604b', sun: '#ff9a5c', glow: '#ff5a3c', ray: '#f0a0b8', orb1: '#b44fd0', orb2: '#ff6a4f', sunY: 78, sunO: 0.70, hz: 0.65, star: 0.35 },
+    { at: 1.00, top: '#090b2a', mid: '#1c1550', low: '#3b1d56', sun: '#ff6a4a', glow: '#a8325a', ray: '#8f86d8', orb1: '#5a3cc8', orb2: '#7a2f8f', sunY: 98, sunO: 0.15, hz: 0.25, star: 1.00 },
+  ].map(s => ({ ...s, rgb: Object.fromEntries(['top', 'mid', 'low', 'sun', 'glow', 'ray', 'orb1', 'orb2'].map(k => [k, hex(s[k])])) }));
+
+  const mixRgb = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  const rgb = c => `rgb(${c.join(',')})`;
+  const smooth = k => k * k * (3 - 2 * k);
+
+  const paintSky = progress => {
+    let i = 0;
+    while (i < STOPS.length - 2 && progress > STOPS[i + 1].at) i++;
+    const a = STOPS[i], b = STOPS[i + 1];
+    const k = smooth(Math.min(1, Math.max(0, (progress - a.at) / (b.at - a.at))));
+    const col = key => mixRgb(a.rgb[key], b.rgb[key], k);
+    const num = key => a[key] + (b[key] - a[key]) * k;
+    const st = sky.style;
+    ['top', 'mid', 'low', 'sun', 'glow', 'orb1', 'orb2'].forEach(key => st.setProperty(`--${key}`, rgb(col(key))));
+    st.setProperty('--ray', col('ray').join(','));
+    st.setProperty('--sun-y', `${num('sunY').toFixed(2)}vh`);
+    st.setProperty('--sun-o', num('sunO').toFixed(3));
+    st.setProperty('--hz-o', num('hz').toFixed(3));
+    st.setProperty('--star-o', num('star').toFixed(3));
+  };
+  paintSky(Math.min(1, window.scrollY / Math.max(1, maxScroll())));
+
+  // Liquid refraction uses an SVG filter inside backdrop-filter, which only Chromium renders.
+  const brands = navigator.userAgentData?.brands?.map(b => b.brand).join(' ') || '';
+  if (/Chromium|Google Chrome|Microsoft Edge/.test(brands)) root.classList.add('liquid');
+
+  if (finePointer) {
+    document.querySelectorAll('.glass').forEach(g => {
+      g.addEventListener('pointermove', e => {
+        const r = g.getBoundingClientRect();
+        g.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        g.style.setProperty('--my', `${e.clientY - r.top}px`);
+        g.classList.add('lit');
+      });
+      g.addEventListener('pointerleave', () => g.classList.remove('lit'));
+    });
+  }
+
+  if (reduce) {
+    window.addEventListener('scroll', () => paintSky(Math.min(1, window.scrollY / Math.max(1, maxScroll()))), { passive: true });
+    return;
+  }
 
   let lastY = -1, lastH = -1;
   const paint = () => {
@@ -113,6 +164,7 @@
     const vh = window.innerHeight;
     if (y !== lastY || vh !== lastH) {
       lastY = y; lastH = vh;
+      paintSky(Math.min(1, y / Math.max(1, maxScroll())));
 
       const h = Math.min(1, y / (vh * 0.95));
       heroWrap.style.transform = `translateY(${(h * 70).toFixed(1)}px) scale(${(1 - h * 0.07).toFixed(4)})`;
